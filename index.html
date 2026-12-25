@@ -5,7 +5,7 @@
 <script>
 // Ссылка t.me/<бот>/puk?startapp=ilyuha (или vanya) ведёт сразу в нужную игру; ?pick=1 — пришли сменить героя.
 const tg = window.Telegram?.WebApp, go = (k) => { location.href = `./${k}/${location.hash}`; }, to = tg?.initDataUnsafe?.start_param;
-if (['vanya', 'ilyuha'].includes(to) && !new URLSearchParams(location.search).has('pick')) location.replace(`./${to}/${location.hash}`);
+if (['vanya', 'ilyuha', 'bogdan'].includes(to) && !new URLSearchParams(location.search).has('pick')) location.replace(`./${to}/${location.hash}`);
 tg?.ready?.(); try { tg?.expand?.(); tg?.setHeaderColor?.('#2b2118'); tg?.setBackgroundColor?.('#2b2118'); } catch {}
 </script>
 <style>
@@ -13,9 +13,11 @@ tg?.ready?.(); try { tg?.expand?.(); tg?.setHeaderColor?.('#2b2118'); tg?.setBac
 body{background:#2b2118;color:#ffe9b8;font:700 16px/1.25 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;display:flex;flex-direction:column;gap:12px;padding:16px 14px calc(14px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
 h1{font-size:27px;font-weight:900;text-align:center}
 button{flex:1;min-height:0;position:relative;overflow:hidden;border:0;border-radius:24px;background-size:cover;background-position:center 30%;color:#2b2118;font:inherit;text-align:left;transition:scale .1s}button:active{scale:.97}
-#v{background-color:#7cc9ea;background-image:url(vanya.jpg)}#i{background-color:#e2ab61;background-image:url(ilyuha.jpg)}
+#v{background-color:#7cc9ea;background-image:url(vanya.jpg)}#i{background-color:#e2ab61;background-image:url(ilyuha.jpg)}#b{background-color:#3f93cf;background-image:url(bogdan.jpg)}
 span{position:absolute;left:12px;bottom:12px;background:#ffe9b8;border-radius:16px;padding:9px 14px}b{display:block;font-size:20px;font-weight:900}
+@media(max-height:560px){span{font-size:0;padding:6px 12px;left:8px;bottom:8px}b{font-size:16px}}
 </style></head><body><h1>Кого мучаем?</h1>
 <button id="v" onclick="go('vanya')"><span><b>Вонюшка-Пердюшка</b>Жми Ваньку на пузо</span></button>
 <button id="i" onclick="go('ilyuha')"><span><b>Накорми Илюху</b>Овощи можно, мясо нельзя</span></button>
+<button id="b" onclick="go('bogdan')"><span><b>Устрой Богдана</b>Предложи работу. Или пива</span></button>
 </body></html>
